@@ -14,6 +14,7 @@ Computer
 * Go to Tools > Options 
 * Go to the HTTPS tab, and set the configuration as shown in the following image 
 * Go to the Connections tab, and set the configuration as shown in the following image 
+![](images/daisi/1.png)
 * This configuration will make it such that your computer will listen incoming network requests using the specified port (e.g. 8888) 
 * Go to your command line and use the command "ifconfig" to obtain your IPv4 Address. For this example, we will use 192.168.100.17 
 * Activate your computer Hotspot sharing 
