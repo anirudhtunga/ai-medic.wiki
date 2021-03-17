@@ -13,8 +13,11 @@ Computer
 * Open Fiddler4 
 * Go to Tools > Options 
 * Go to the HTTPS tab, and set the configuration as shown in the following image 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/1.png" width="300">
+
 * Go to the Connections tab, and set the configuration as shown in the following image 
-![](images/daisi/1.png)
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/2.png" width="300">
+
 * This configuration will make it such that your computer will listen incoming network requests using the specified port (e.g. 8888) 
 * Go to your command line and use the command "ifconfig" to obtain your IPv4 Address. For this example, we will use 192.168.100.17 
 * Activate your computer Hotspot sharing 
@@ -23,13 +26,24 @@ Computer
 ### Phone Settings
 * Change the Proxy hostname to your computer's IPv4 Address (192.168.100.17) 
 * Change the Proxy port to the one we specified in Fiddler4 (8888) 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/3.png" width="250">
+
 * Any HTTP web package sent by your phone should appear in Fiddler4 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/4.png" width="400">
 
 ### Understanding Fiddler4 HTTP requests
 * Whenever you click in a certain category in Thumbroll App, it will generate you a request with the URL `"/parse/classes/Project"`. For this example, we will click the "Obstetrics & Gynecology" category 
-* Double click the request to open the inspector. Then, select the JSON visualization option 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/5.png" width="300">
+
+
+* Double click the request to open the inspector. Then, select the JSON visualization option.
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/6.png" width="300">
+
 * You can expand the result section in the JSON package. This result section will contain a `N` number of JSON sub elements (specified by the {} symbols), where `N` is the number of procedure in the specified Thumbroll category 
-* Each of these subelements contains the meta information of each of the procedures in the specified Thumbroll category, in order. For example, if you expand the first element of this JSON (generated from the "Obstetrics & Gynecology" category) and search for the ProjectName metadata, it should say "Closure of 10-15mm Port Site", which matches the name of the first procedure shown in Thumbroll 
+* Each of these subelements contains the meta information of each of the procedures in the specified Thumbroll category, in order. For example, if you expand the first element of this JSON (generated from the "Obstetrics & Gynecology" category) and search for the ProjectName metadata, it should say "Closure of 10-15mm Port Site", which matches the name of the first procedure shown in Thumbroll.
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/8.png" width="300">
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/9.png" width="400">
+
 * Inside of each of these sublements, there is metadata category called tempImages. If you expand this category, it will contain a M number of JSON sub elements (specified by the {} symbols), where M is the number of steps in the specified Thumbroll procedure. For this example, we will access the tempImage inside the "Closure of 10-15mm Port Site" procedure 
 * If you expand each of these subelements, it will contain a filename and a URL. This is the URL of the image of the specified step. For this example, open the first subelement inside the tempImages of the "Closure of 10-15mm Port Site" procedure. 
 * You can confirm this by copying such URL and opening it in a browser. Afterwards, open the "Closure of 10-15mm Port Site" in Thumbroll. If things were done correctly, the image representing the first step should be the same one you are seeing in the browser. 
@@ -43,6 +57,8 @@ Computer
 ### Retrieving Fiddler4  HTTP requests 
 * To download speficic HTTP requests using Fiddler4, you need to select the desired package in Fiddler4. For this example, we will focus on one of the `"/parse/classes/Project"` packages.  
 * Once selected, go to File > Export Sessions > Selected Sessions. 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/15.png" width="400">
+
 * Set the files to be saved in as Raw Files. After clicking Next, set the file location where you want it to be saved, and click Export.
 * This will create you a folder named Dump-XXX, where XXX is today's date and time. Inside, you will have Y JSON files, where Y is the number of network packages. The name of each JSON file will match the package number in Fiddler4.
 * This JSON file contains the same information you were visualizing in Fiddler4.   
@@ -60,6 +76,7 @@ Computer
 * To download the files containing the captions, we will need to manually click into each procedure inside each category of the Thumbroll app. For example, for the "Obstetrics & Gynecology", we will have to manually click the "Closure of 10-15mm Port Site", and then click back. After that, we have to click the "Fourth Degree Laceration Repair, and then click back again. This will continue for all the procedures inside the category. 
 
 * The result of doing this in Fiddler4 will be the original "/parse/classes/Project" for the category (e.g "Obstetrics & Gynecology"), and then the 3 network packages of each procedure: "/parse/classes/Project", "/parse/classes/FileMetaDataForProcedures", and "/parse/classes/FavoriteProjects" 
+<img src="https://github.com/anirudhtunga/ai-medic/blob/master/images/daisi/16.png" width="400">
 
 * For each procedure in the category, select only the `"/parse/classes/FileMetaDataForProcedures"` package. 
 
